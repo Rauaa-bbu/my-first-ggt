@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Cute Friend Madhu 🧸💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd6e7,#fff5fa);
+    text-align:center;
+}
+
+h1{
+    margin-top:40px;
+    color:#ff4f8b;
+    font-size:3rem;
+}
+
+.subtitle{
+    color:#666;
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+.teddy{
+    font-size:140px;
+    cursor:pointer;
+    margin-top:40px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-15px);}
+}
+
+.floating{
+    position:absolute;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+#videoSection{
+    display:none;
+    margin-top:20px;
+}
+
+video{
+    width:85%;
+    max-width:600px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+.message{
+    margin-top:15px;
+    color:#ff4f8b;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 For My Cute Friend Madhu 🌸</h1>
+<p class="subtitle">Touch the Teddy for a Surprise 🧸💖</p>
+
+<div class="teddy" onclick="showVideo()">🧸</div>
+
+<div id="videoSection">
+    <div class="message">You Are Special 💖</div>
+    <video controls autoplay>
+        <source src="friend-video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+
+const items = ["🧸","🌸","🌷","🌹","💖","💕","🎀","✨"];
+
+for(let i=0;i<80;i++){
+    let el = document.createElement("div");
+    el.className = "floating";
+    el.innerHTML = items[Math.floor(Math.random()*items.length)];
+
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = (20 + Math.random()*35) + "px";
+    el.style.animationDuration = (5 + Math.random()*10) + "s";
+
+    document.body.appendChild(el);
+}
+
+function showVideo(){
+    document.getElementById("videoSection").style.display="block";
+}
+</script>
+
+</body>
+</html>
